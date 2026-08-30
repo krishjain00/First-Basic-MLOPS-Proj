@@ -3,21 +3,19 @@ from pathlib import Path
 import joblib
 import mlflow
 import mlflow.sklearn
-from sklearn.datasets import load_iris
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
-
+import pandas as pd
 
 MODEL_PATH = Path("models/model.pkl")
 
 
 def train():
     # Load dataset
-    iris = load_iris()
-
-    X = iris.data
-    y = iris.target
+    data = pd.read_csv("data/iris.csv")
+    X = data.drop("target",axis=1)
+    y = data["target"]
 
     # Train/test split
     X_train, X_test, y_train, y_test = train_test_split(
@@ -31,8 +29,8 @@ def train():
     mlflow.set_experiment("iris-classification")
     
     with mlflow.start_run():
-        n_estimators = 200
-        max_depth = 10
+        n_estimators = 100
+        max_depth = 20
 
         # Model
         model = RandomForestClassifier(
