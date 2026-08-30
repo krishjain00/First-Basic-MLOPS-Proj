@@ -3,3 +3,5 @@ scikit-learn
 joblib
 mlflow
 dvc
+fastapi
+uvicorn
