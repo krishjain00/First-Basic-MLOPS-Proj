@@ -9,10 +9,10 @@ stages:
       size: 2928
     - path: src/train.py
       hash: md5
-      md5: 54befdeb2583c8d1aba0f1acd5c8e617
+      md5: dacabf6e3fea5a5f98a169fc5b5580d2
       size: 1697
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: a505ab4a56f15f5ea58957071453bfdd
-      size: 168049
+      md5: d88423ad0bdf6d3cb2f58393274e8194
+      size: 504849

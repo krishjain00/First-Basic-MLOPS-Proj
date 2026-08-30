@@ -29,8 +29,8 @@ def train():
     mlflow.set_experiment("iris-classification")
     
     with mlflow.start_run():
-        n_estimators = 100
-        max_depth = 20
+        n_estimators = 300
+        max_depth = 10
 
         # Model
         model = RandomForestClassifier(
