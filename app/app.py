@@ -5,7 +5,10 @@ from pydantic import BaseModel
 import pandas as pd
 
 MODEL_PATH = Path("models/model.pkl")
-model = joblib.load(MODEL_PATH)
+
+
+def load_model():
+    return joblib.load(MODEL_PATH)
 
 app = FastAPI(title = "Iris Classification API")
 
@@ -21,6 +24,7 @@ def home():
 
 @app.post("/predict")
 def predict(data : IrisInput):
+    model = load_model()
     features = pd.DataFrame([{
         "sepal length (cm)": data.sepal_length,
         "sepal width (cm)": data.sepal_width,
