@@ -2,6 +2,7 @@ from pathlib import Path
 import joblib
 from fastapi import FastAPI
 from pydantic import BaseModel
+import pandas as pd
 
 MODEL_PATH = Path("models/model.pkl")
 model = joblib.load(MODEL_PATH)
@@ -20,12 +21,12 @@ def home():
 
 @app.post("/predict")
 def predict(data : IrisInput):
-    features = [[
-        data.sepal_length,
-        data.sepal_width,
-        data.petal_length,
-        data.petal_width,
-    ]]
-    
+    features = pd.DataFrame([{
+        "sepal length (cm)": data.sepal_length,
+        "sepal width (cm)": data.sepal_width,
+        "petal length (cm)": data.petal_length,
+        "petal width (cm)": data.petal_width,
+    }])
+
     prediction = model.predict(features)
     return {"prediction" : int(prediction[0])}
