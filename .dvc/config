@@ -1,4 +1,7 @@
 [core]
-    remote = localstorage
+    remote = myremote
 ['remote "localstorage"']
     url = ../../dvc-storage
+['remote "myremote"']
+    url = gdrive://1E31R82zsdT7LfuAShK5vwY4j43baqpdx
+    gdrive_use_service_account = false
