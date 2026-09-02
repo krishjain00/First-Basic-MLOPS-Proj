@@ -25,6 +25,11 @@ jobs:
           python -m pip install --upgrade pyOpenSSL cryptography
           pip install -r requirements.txt
 
+      - name: Check DVC and dependency versions
+        run: |
+          python -m pip show dvc dvc-gdrive pyOpenSSL cryptography oauth2client
+          dvc version
+
       - name: Configure DVC credentials
         env:
           GDRIVE_SERVICE_ACCOUNT_KEY: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_KEY }}
