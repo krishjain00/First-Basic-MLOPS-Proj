@@ -22,5 +22,21 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Configure DVC credentials
+        env:
+          GDRIVE_SERVICE_ACCOUNT_KEY: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_KEY }}
+        run: |
+          echo "$GDRIVE_SERVICE_ACCOUNT_KEY" > service-account.json
+
+          dvc remote add --local myremote gdrive://1E31R82zsdT7LfuAShK5vwY4j43baqpdx
+          dvc remote modify --local myremote gdrive_use_service_account true
+          dvc remote modify --local myremote gdrive_service_account_json_file_path service-account.json
+
+      - name: Pull DVC data
+        run: dvc pull
+
+      - name: Run ML pipeline
+        run: dvc repro
+
       - name: Run tests
         run: python -m pytest
